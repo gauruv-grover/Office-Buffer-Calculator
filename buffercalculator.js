@@ -749,7 +749,7 @@ padding-right:5px;
 			</span>
             </div>
 
-            <div style="padding:18px;">
+            <div style="padding:18px 18px 0px 18px">
                 <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
                     <span>Total Deviation:</span>
                     <strong>${totalDeviation} min</strong>
@@ -780,6 +780,16 @@ padding-right:5px;
 				${regularizationCutoffMessage}
 ${todayMessage}
             </div>
+			<div style="
+    background:rgba(255,255,255,.12);
+    color:rgba(0,0,0,1);
+    font-size:11px;
+    padding:4px 4px;
+	display:flex;
+	justify-content:end;
+">
+    * Attendance regularization does not include previous month data
+</div>
 
         </div>
     `;

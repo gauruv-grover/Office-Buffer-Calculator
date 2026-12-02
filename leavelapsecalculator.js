@@ -49,16 +49,15 @@
     const netEarnedRemaining =
     Math.max(0, projectedEarned - totalUsed);
     
-    // Total balance that can be carried forward
-    const carryForwardEligible =
-        Math.min(projectedBalance, 15);
-    
-    // Lapse only happens if the final balance exceeds 15
+    // Only current-year earned leave is subject to lapse
     const lapse =
-        Math.max(0, projectedBalance - 15);
+        Math.max(0, netEarnedRemaining - 15);
     
     const protectedEarned =
-        netEarnedRemaining - lapse;
+        Math.min(netEarnedRemaining, 15);
+    
+    const carryForwardEligible =
+        carryForward + protectedEarned;
   
     document.getElementById('pl-dashboard')?.remove();
 

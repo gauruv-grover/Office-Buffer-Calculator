@@ -298,12 +298,18 @@
                                         1440;
                                 }
 
-                                const duration =
-                                    (
-                                        adjustedOut -
-                                        inMin
-                                    ) / 60;
-
+                                const effectiveClockIn =
+								    Math.max(
+								        inMin,
+								        8 * 60
+								    );
+								
+								const duration =
+								    (
+								        adjustedOut -
+								        effectiveClockIn
+								    ) / 60;
+								
                                 let deviation = 0;
 
                                 if (

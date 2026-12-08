@@ -704,7 +704,7 @@ card.innerHTML = `
     			this.style.boxShadow='0 12px 32px rgba(0,0,255,.18)';
 				"
         >
-            <div style="
+            <div id="dashboard-header" style="
                 background:linear-gradient(
                 135deg,
                 #160b8b,
@@ -716,6 +716,7 @@ card.innerHTML = `
                 display:flex;
                 justify-content:space-between;
                 align-items:center;
+				cursor:pointer;
             ">
                 <span>
                     Buffer Dashboard 
@@ -750,11 +751,8 @@ padding-right:5px;
                     <i class="fa-solid fa-download"></i>
                 </span>
 </div>-->
-			<span style="display:flex;align-items:center;gap:12px;">
+			<span>
 			    ${statusIcon}
-			    <i id="collapseDashboardBtn"
-			       class="fa-solid fa-minus"
-			       style="cursor:pointer;"></i>
 			</span>
             </div>
 
@@ -806,80 +804,69 @@ document.body.appendChild(card);
 
 setTimeout(() => {
 
- const btn =
+ const header =
  document.getElementById(
- "collapseDashboardBtn"
+ "dashboard-header"
  );
 
- const content =
+const content =
  document.getElementById(
  "dashboard-content"
  );
 
- if (!btn || !content) return;
+const container =
+ document.getElementById(
+ "dashboard-container"
+ );
 
+const dashboardBody =
+ document.getElementById(
+ "dashboard-body"
+ );
+
+// Always start expanded
+content.style.display = "block";
+dashboardBody.style.display = "flex";
+container.style.width = "380px";
+
+if (!header || !content) return;
  function collapseDashboard() {
-	 const container =
-        document.getElementById(
-            "dashboard-container"
-        );
-
-	 const dashboardBody =
-        document.getElementById(
-            "dashboard-body"
-        );
+	 
 	 dashboardBody.style.display = "none";
 
      content.style.display = "none";
 
-	 container.style.width = "250px";
+	 container.style.width = "210px";
 	 
-     btn.classList.remove(
-         "fa-minus"
-     );
-
-     btn.classList.add(
-         "fa-plus"
-     );
+    
  }
 
  function expandDashboard() {
-	 const container =
-        document.getElementById(
-            "dashboard-container"
-        );
-	 	 const dashboardBody =
-        document.getElementById(
-            "dashboard-body"
-        );
+	 
 	 dashboardBody.style.display = "flex";
 
      content.style.display = "block";
 
 	 container.style.width = "380px";
 
-     btn.classList.remove(
-         "fa-plus"
-     );
-
-     btn.classList.add(
-         "fa-minus"
-     );
  }
 
- btn.addEventListener("click", (e) => {
+ header.addEventListener(
+	"click",
+	(e) => {
 
-     e.stopPropagation();
+		e.stopPropagation();
 
-     const isCollapsed =
-         content.style.display === "none";
+		const collapsed =
+			content.style.display === "none";
 
-     if (isCollapsed) {
-         expandDashboard();
-     } else {
-         collapseDashboard();
-     }
- });
+		if (collapsed) {
+			expandDashboard();
+		} else {
+			collapseDashboard();
+		}
+	}
+);
 
  window.collapseDashboard =
      collapseDashboard;

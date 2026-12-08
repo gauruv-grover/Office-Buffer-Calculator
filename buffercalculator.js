@@ -683,7 +683,7 @@ card.id =
     "buffer-dashboard";
 
 card.innerHTML = `
-                <div style="
+                <div id="dashboard-container" style="
             position:fixed;
             top:90px;
             right:24px;
@@ -750,12 +750,15 @@ padding-right:5px;
                     <i class="fa-solid fa-download"></i>
                 </span>
 </div>-->
-			<span>
+			<span style="display:flex;align-items:center;gap:12px;">
 			    ${statusIcon}
+			    <i id="collapseDashboardBtn"
+			       class="fa-solid fa-minus"
+			       style="cursor:pointer;"></i>
 			</span>
             </div>
 
-            <div style="padding:18px 18px 0px 18px">
+            <div id="dashboard-content" style="padding:18px 18px 0px 18px">
                 <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
                     <span>Total Deviation:</span>
                     <strong>${totalDeviation} min</strong>
@@ -786,7 +789,7 @@ padding-right:5px;
 				${regularizationCutoffMessage}
 ${todayMessage}
             </div>
-			<div style="
+			<div id="dashboard-body" style="
     background:rgba(255,255,255,.12);
     color:rgba(0,0,0,1);
     font-size:11px;
@@ -800,6 +803,88 @@ ${todayMessage}
         </div>
     `;
 document.body.appendChild(card);
+
+setTimeout(() => {
+
+ const btn =
+ document.getElementById(
+ "collapseDashboardBtn"
+ );
+
+ const content =
+ document.getElementById(
+ "dashboard-content"
+ );
+
+ if (!btn || !content) return;
+
+ function collapseDashboard() {
+	 const container =
+        document.getElementById(
+            "dashboard-container"
+        );
+
+	 const dashboardBody =
+        document.getElementById(
+            "dashboard-body"
+        );
+	 dashboardBody.style.display = "none";
+
+     content.style.display = "none";
+
+	 container.style.width = "250px";
+	 
+     btn.classList.remove(
+         "fa-minus"
+     );
+
+     btn.classList.add(
+         "fa-plus"
+     );
+ }
+
+ function expandDashboard() {
+	 const container =
+        document.getElementById(
+            "dashboard-container"
+        );
+	 	 const dashboardBody =
+        document.getElementById(
+            "dashboard-body"
+        );
+	 dashboardBody.style.display = "flex";
+
+     content.style.display = "block";
+
+	 container.style.width = "380px";
+
+     btn.classList.remove(
+         "fa-plus"
+     );
+
+     btn.classList.add(
+         "fa-minus"
+     );
+ }
+
+ btn.addEventListener("click", (e) => {
+
+     e.stopPropagation();
+
+     const isCollapsed =
+         content.style.display === "none";
+
+     if (isCollapsed) {
+         expandDashboard();
+     } else {
+         collapseDashboard();
+     }
+ });
+
+ window.collapseDashboard =
+     collapseDashboard;
+
+}, 0);
 //setTimeout(() => {
 setTimeout(() => {
 
@@ -824,21 +909,7 @@ setTimeout(() => {
             )
         ) {
 
-            if (
-                window.bufferCountdown
-            ) {
-                clearInterval(
-                    window.bufferCountdown
-                );
-            }
-			window.bufferCountdown = null;
-
-            dashboard.remove();
-
-            document.removeEventListener(
-                "click",
-                closeDashboard
-            );
+            window.collapseDashboard?.();
         }
     }
 

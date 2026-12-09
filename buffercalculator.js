@@ -692,8 +692,11 @@ card.innerHTML = `
             border-radius:16px;
             box-shadow:0 12px 32px rgba(0,0,0,.18);
             z-index:999999;
-            
-            overflow:hidden;transition:transform .2s ease, box-shadow .2s ease;
+            overflow:hidden;
+			transition:
+			    width .35s ease,
+			    transform .2s ease,
+			    box-shadow .2s ease;
             "
 			onmouseover="
     			this.style.transform='translateY(-2px)';
@@ -756,7 +759,10 @@ padding-right:5px;
 			</span>
             </div>
 
-            <div id="dashboard-content" style="padding:18px 18px 0px 18px">
+            <div id="dashboard-content" style="
+			padding:18px 18px 0px 18px;
+			overflow:hidden;
+			transition:all .25s ease;">
                 <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
                     <span>Total Deviation:</span>
                     <strong>${totalDeviation} min</strong>
@@ -794,6 +800,8 @@ ${todayMessage}
     padding:4px 4px;
 	display:flex;
 	justify-content:end;
+	overflow:hidden;
+    transition:all .25s ease;
 ">
     * Attendance regularization does not include previous month data
 </div>
@@ -831,25 +839,45 @@ container.style.width = "380px";
 
 if (!header || !content) return;
  function collapseDashboard() {
-	 
-	 dashboardBody.style.display = "none";
 
-     content.style.display = "none";
+    content.style.maxHeight = "0";
+    content.style.opacity = "0";
+    content.style.paddingTop = "0";
+    content.style.paddingBottom = "0";
 
-	 container.style.width = "210px";
-	 
-    
- }
+    dashboardBody.style.maxHeight = "0";
+    dashboardBody.style.opacity = "0";
+    dashboardBody.style.paddingTop = "0";
+    dashboardBody.style.paddingBottom = "0";
 
+    container.style.width = "200px";
+
+    setTimeout(() => {
+        content.style.display = "none";
+        dashboardBody.style.display = "none";
+    }, 250);
+}
  function expandDashboard() {
-	 
-	 dashboardBody.style.display = "flex";
 
-     content.style.display = "block";
+    content.style.display = "block";
+    dashboardBody.style.display = "flex";
 
-	 container.style.width = "380px";
+    container.style.width = "380px";
 
- }
+    setTimeout(() => {
+
+        content.style.maxHeight = "1000px";
+        content.style.opacity = "1";
+        content.style.paddingTop = "18px";
+        content.style.paddingBottom = "0";
+
+        dashboardBody.style.maxHeight = "50px";
+        dashboardBody.style.opacity = "1";
+        dashboardBody.style.paddingTop = "4px";
+        dashboardBody.style.paddingBottom = "4px";
+
+    }, 10);
+}
 
  header.addEventListener(
 	"click",

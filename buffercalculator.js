@@ -266,6 +266,7 @@
                         let bufferCountUsed = 0;
                         let maxBufferTaken = 0;
                       	let pendingIntimation = 0;
+						let totalOvertime = 0;
 
                         attendanceEntries.forEach(
                             day => {
@@ -309,6 +310,11 @@
 								        adjustedOut -
 								        effectiveClockIn
 								    ) / 60;
+
+								if (duration > 9) {
+								    totalOvertime +=
+								        (duration - 9) * 60;
+								}
 								
                                 let deviation = 0;
 
@@ -344,6 +350,11 @@
                             Math.round(
                                 totalDeviation
                             );
+
+						totalOvertime = 
+							Math.round(
+								totalOvertime
+								);
 
                         maxBufferTaken =
                             Math.round(
@@ -767,6 +778,11 @@ padding-right:5px;
                     <span>Total Deviation:</span>
                     <strong>${totalDeviation} min</strong>
                 </div>
+
+				<div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+				    <span>Total Overtime:</span>
+				    <strong>${totalOvertime} min</strong>
+				</div>
 
                 <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
                     <span>Remaining Buffer:</span>
